@@ -1,0 +1,18 @@
+workflows:
+  ios-unsigned:
+    name: iOS unsigned
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: "27.0"
+    scripts:
+      - name: Build unsigned IPA
+        script: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
+          if ! command -v rg >/dev/null; then brew install ripgrep; fi
+          if ! command -v rustup >/dev/null; then curl -sSf https://sh.rustup.rs | sh -s -- -y; fi
+          bash Scripts/build-macos.sh
+    artifacts:
+      - .build/cell-use-demo-unsigned.ipa
